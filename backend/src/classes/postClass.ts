@@ -41,6 +41,17 @@ class postService {
     const allPosts = await Post.find();
     return allPosts;
   }
+
+  static async getPostById(id: string){
+    if(!id){
+      throw new Error("Id is not defined!");
+    }
+    const post = await Post.findById(id);
+    if(!post){
+      throw new Error("Post doesn't exist!");
+    }
+    return post;
+  }
 }
 
 export default postService;

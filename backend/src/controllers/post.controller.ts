@@ -99,3 +99,33 @@ export const getAllPostsController = async (req: Request, res: Response) => {
     });
   }
 };
+
+export const getPostController = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    if (!id) {
+      return res.status(404).json({
+        message: "Post doesn't exist!",
+        success: false,
+      });
+    }
+    const post = await postService.getPostById(id);
+    console.log("Post: ", post);
+    if (!post) {
+      return res.status(404).json({
+        message: "Post doesn't exist!",
+        success: false,
+      });
+    }
+    res.status(200).json({
+      message: "Post fetched successfully",
+      success: true,
+      post: post,
+    });
+  } catch (error: any) {
+    res.status(500).json({
+      message: "Error: "+error.message,
+      success: false,
+    });
+  }
+};

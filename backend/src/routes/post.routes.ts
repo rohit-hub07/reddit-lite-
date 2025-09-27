@@ -3,15 +3,17 @@ import {
   createPostController,
   deletePostController,
   getAllPostsController,
+  getPostController,
   updatePostController,
 } from "../controllers/post.controller";
-import { isAuthenticated } from "../middleware/auth.middleware";
+import { isAuthenticated, isPostOwner } from "../middleware/auth.middleware";
 
 const postRouter = express.Router();
 
 postRouter.post("/new", isAuthenticated, createPostController);
-postRouter.post("/update/:id", isAuthenticated, updatePostController);
-postRouter.delete("/delete/:id", deletePostController);
+postRouter.post("/update/:id", isAuthenticated,isPostOwner, updatePostController);
+postRouter.delete("/delete/:id",isAuthenticated, isPostOwner, deletePostController);
 postRouter.get("/", getAllPostsController);
+postRouter.get("/:id", getPostController);
 
 export default postRouter;
